@@ -14,10 +14,10 @@ jobs:
 
       - name: Organize Android project structure
         run: |
-          mkdir -p app/src/main/java/com/journey1095/leadership
+          mkdir -p app/src/main/java/com/leadership1095/app
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
-          cp *.kt app/src/main/java/com/journey1095/leadership/
+          cp *.kt app/src/main/java/com/leadership1095/app
           cp curriculum_seed.json app/src/main/assets/curriculum_seed.json
           mv build.gradle.kts app/build.gradle.kts
           if [ -f proguard-rules.pro ]; then mv proguard-rules.pro app/proguard-rules.pro; fi
@@ -40,7 +40,7 @@ jobs:
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.Material.NoActionBar">
                   <activity
-                      android:name=".MainActivity"
+                      android:name="com.leadership1095.app.MainActivity"
                       android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
