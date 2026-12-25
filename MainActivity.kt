@@ -49,13 +49,19 @@ fun MainAppScaffold(db: AppDatabase) {
     val scope = rememberCoroutineScope()
     val dao = db.journeyDao()
 
-    LaunchedEffect(Unit) {
-        if (dao.moduleCount() == 0) {
-            val jsonStr = context.assets.open("curriculum_seed.json").bufferedReader().use { it.readText() }
-            val listType = object : TypeToken<List<ModuleEntity>>() {}.type
-            val seeded: List<ModuleEntity> = Gson().fromJson(jsonStr, listType)
-            dao.insertModules(seeded)
-            dao.insertTasks(defaultScheduleTasks())
+        LaunchedEffect(Unit) {
+        try {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                if (dao.moduleCount() == 0) {
+                    val jsonStr = context.assets.open("curriculum_seed.json").bufferedReader().use { it.readText() }
+                    val listType = object : TypeToken<List<ModuleEntity>>() {}.type
+                    val seeded: List<ModuleEntity> = Gson().fromJson(jsonStr, listType)
+                    dao.insertModules(seeded)
+                    dao.insertTasks(defaultScheduleTasks())
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
