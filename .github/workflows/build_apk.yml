@@ -40,7 +40,7 @@ jobs:
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.Material.NoActionBar">
                   <activity
-                      android:name="com.leadership1095.app.MainActivity"
+                      android:name="com.journey1095.leadership.MainActivity"
                       android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
